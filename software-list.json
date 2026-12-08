@@ -1,0 +1,121 @@
+[
+  {
+    "name": "Visual Studio Code",
+    "category": "developers",
+    "description": "Free, powerful code editor for writing HTML, CSS, JavaScript and many other languages.",
+    "icon": "vs-code-icon",
+    "installer": "VSCodeUserSetup-*"
+  },
+  {
+    "name": "MySQL",
+    "category": "developers",
+    "description": "Popular open-source database system, with the installer for Workbench and the server.",
+    "icon": "MySQL-icon",
+    "installer": "mysql-installer-web-community-*"
+  },
+  {
+    "name": "Node.js",
+    "category": "developers",
+    "description": "JavaScript runtime for building servers and tools outside the browser.",
+    "icon": "node.js-icon",
+    "installer": "node-v*"
+  },
+  {
+    "name": "Notepad++",
+    "category": "developers",
+    "description": "Lightweight and fast text and code editor for Windows.",
+    "icon": "notepad++",
+    "installer": "npp.*"
+  },
+  {
+    "name": "Sublime Text",
+    "category": "developers",
+    "description": "Fast, minimal code editor loved by many programmers.",
+    "icon": "sublime-text-icon",
+    "installer": "sublime_text_build_*"
+  },
+  {
+    "name": "Blender",
+    "category": "animators",
+    "description": "Free 3D modeling, animation and video editing software.",
+    "icon": "blender-icon",
+    "installer": "blender-5.2.2-installer"
+  },
+  {
+    "name": "Unreal Engine",
+    "category": "animators",
+    "description": "Epic Games launcher for the Unreal Engine, used for 3D games and real-time graphics.",
+    "icon": "unreal-engine-icon",
+    "installer": "EpicGamesLauncherSetup-UnrealEngine-*"
+  },
+  {
+    "name": "VEGAS Pro 23",
+    "category": "animators",
+    "description": "Professional video editing software.",
+    "icon": "vegas-pro-icon",
+    "installer": "VEGAS Pro 23 Installer"
+  },
+  {
+    "name": "CapCut",
+    "category": "animators",
+    "description": "Easy video editor for quick edits, effects and captions.",
+    "icon": "CapCut-icon",
+    "installer": "CapCut Installer"
+  },
+  {
+    "name": "VLC Media Player",
+    "category": "multimedia",
+    "description": "Free media player that plays almost any video or audio format.",
+    "icon": "vlc-media-icon",
+    "installer": "vlc-*"
+  },
+  {
+    "name": "iTunes",
+    "category": "multimedia",
+    "description": "Apple's music and media player and device manager.",
+    "icon": "iTunes",
+    "installer": "iTunes64Setup"
+  },
+  {
+    "name": "Google Chrome",
+    "category": "computer-software",
+    "description": "Fast and popular web browser from Google.",
+    "icon": "Google_Chrome_icon",
+    "installer": "ChromeSetup"
+  },
+  {
+    "name": "Adobe Acrobat Reader",
+    "category": "computer-software",
+    "description": "Free reader for opening and printing PDF documents.",
+    "icon": "Adobe_Acrobat_Reader_icon",
+    "installer": "Reader_en_install"
+  },
+  {
+    "name": "WinRAR",
+    "category": "computer-software",
+    "description": "Tool for creating and opening compressed ZIP and RAR files.",
+    "icon": "WinRAR-icon",
+    "installer": "winrar-x64-*"
+  },
+  {
+    "name": "WPS Office",
+    "category": "computer-software",
+    "description": "Office suite for documents, spreadsheets and presentations.",
+    "icon": "WPS-Office-icon",
+    "installer": "wps_office_inst"
+  },
+  {
+    "name": "Ventoy",
+    "category": "computer-software",
+    "description": "Tool for making bootable USB drives for installing operating systems.",
+    "icon": "ventoy-icon",
+    "installer": "ventoy-*"
+  },
+  {
+    "name": "Ashna AI",
+    "category": "computer-software",
+    "description": "Ashna AI desktop application.",
+    "icon": "ashna-AI-icon",
+    "installer": "AshnaAI-Setup"
+  }
+]

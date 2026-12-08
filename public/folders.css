@@ -1,0 +1,164 @@
+/* =====================================================
+   Soft-Hub: category folders (like Windows 11 large icons)
+   Loaded after styles.css. Used by the Quick Actions area.
+   ===================================================== */
+.folder-card {
+  height: 200px;
+  width: 200px;
+  border-radius: 14px;
+  margin: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  text-align: center;
+  /* display: flex; */
+  place-items: center;
+  align-items: center;
+  padding: 0 10px;
+  box-shadow:
+  10px 10px 30px var(--shadow-color1),
+  -10px -10px 20px var(--shadow-color2);
+  transition: 0.4s ease;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    transform: translateY(-12px);
+    box-shadow:
+      10px 10px 30px var(--shadow-color3),
+      -10px -10px 20px var(--shadow-color2);
+
+    /* &:active {
+            } */
+  }
+
+  .folder-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 190px;
+    margin: 20px 10px;
+    padding: 16px 10px 14px;
+    border-radius: 14px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.3s ease;
+  }
+
+  .folder-card:hover,
+  .folder-card:focus-visible {
+    background: rgba(255, 255, 255, 0.6);
+    outline: none;
+  }
+
+  .folder-card h3 {
+    max-width: 100%;
+    margin-top: 4px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  /* ----- The folder itself ----- */
+  .folder {
+    --folder-dark: #e0a21b;
+    --folder-light-top: #ffdb6e;
+    --folder-light-bottom: #f6b92f;
+    position: relative;
+    width: 150px;
+    height: 120px;
+    margin-bottom: 10px;
+  }
+
+  /* Back panel with the little tab on the top left */
+  .folder-back {
+    position: absolute;
+    inset: 14px 0 0 0;
+    border-radius: 8px;
+    background: var(--folder-dark);
+    z-index: 1;
+  }
+
+  .folder-back::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 56px;
+    height: 18px;
+    border-radius: 8px 8px 0 0;
+    background: var(--folder-dark);
+  }
+
+  /* Files sticking out of the folder */
+  .folder-files {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .folder-file {
+    position: absolute;
+    left: var(--x);
+    bottom: 26px;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 76px;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+    transform: rotate(var(--r));
+    transition: transform 0.35s ease;
+  }
+
+  .folder-file img {
+    width: 34px;
+    height: 34px;
+    margin-top: -18px; /* keeps the icon in the part that is not hidden */
+    object-fit: contain;
+  }
+
+  /* Front panel covers the lower part of the files */
+  .folder-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 74px;
+    border-radius: 8px;
+    background: linear-gradient(
+      to bottom,
+      var(--folder-light-top),
+      var(--folder-light-bottom)
+    );
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.5) inset;
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+    z-index: 3;
+  }
+
+  /* Hover: the folder opens a little and the files rise */
+  .folder-card:hover .folder-front,
+  .folder-card:focus-visible .folder-front {
+    transform: perspective(300px) rotateX(-14deg);
+  }
+
+  .folder-card:hover .folder-file,
+  .folder-card:focus-visible .folder-file {
+    transform: translateY(-8px) rotate(var(--r));
+  }
+
+  /* Empty folder: plain folder, a bit softer */
+  .folder-card.is-empty .folder {
+    --folder-dark: #d9b24f;
+    --folder-light-top: #f6e0a0;
+    --folder-light-bottom: #ecc866;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .folder-front,
+    .folder-file {
+      transition: none;
+    }
+  }
+}

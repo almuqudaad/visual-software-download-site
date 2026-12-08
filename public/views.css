@@ -1,0 +1,176 @@
+/* =====================================================
+   Soft-Hub home page: Software view and Recent boxes
+   (loaded after styles.css, which stays unchanged)
+   ===================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ===== Recently downloaded / opened ===== */
+.recent {
+  margin: 20px 0 10px;
+}
+
+.recent h3 {
+  margin: 15px 0 10px;
+  font-size: 16px;
+}
+
+.recent-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  box-shadow:
+    5px 5px 15px var(--shadow-color1),
+    -5px -5px 10px var(--shadow-color2);
+  transition: transform 0.3s ease;
+}
+
+a.recent-item:hover {
+  transform: translateY(-3px);
+}
+
+.recent-item img {
+  height: 32px;
+  width: 32px;
+  object-fit: contain;
+}
+
+.recent-item small {
+  display: block;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.recent-item .download-btn {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+/* ===== Toolbar: sort, filter and layout ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px 25px;
+  margin: 15px 20px 5px;
+}
+
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.toolbar select {
+  padding: 8px 10px;
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.layout-toggle {
+  display: flex;
+  margin-left: auto;
+}
+
+.toggle {
+  padding: 8px 16px;
+  border: 1px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.toggle:last-child {
+  border-radius: 0 8px 8px 0;
+  border-left: none;
+}
+
+.toggle.active {
+  background: var(--text-color);
+  color: #fff;
+}
+
+/* ===== Software groups ===== */
+.software-group {
+  margin-top: 25px;
+}
+
+.software-group h4 {
+  margin: 0 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--primary-color);
+  font-size: 18px;
+}
+
+.software-group h4 span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--gray);
+}
+
+/* Each group reuses the card style of .quick-ctn, without its tall minimum height */
+.wrapper .text .quick-actions .group-items.quick-ctn {
+  min-height: 0;
+}
+
+/* ===== List layout: one software per row ===== */
+.wrapper .text .quick-actions .list-layout .group-items.quick-ctn {
+  flex-direction: column;
+}
+
+.wrapper .text .quick-actions .list-layout .group-items.quick-ctn .actions {
+  display: grid;
+  grid-template-columns: 50px 220px 1fr auto;
+  align-items: center;
+  justify-items: start;
+  gap: 20px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 8px 20px;
+  padding: 10px 20px;
+  text-align: left;
+}
+
+.wrapper .text .quick-actions .list-layout .group-items.quick-ctn .actions img {
+  height: 40px;
+  margin: 0;
+}
+
+.wrapper .text .quick-actions .list-layout .group-items.quick-ctn .actions h3,
+.wrapper .text .quick-actions .list-layout .group-items.quick-ctn .actions p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .wrapper .text .quick-actions .list-layout .group-items.quick-ctn .actions {
+    grid-template-columns: 50px 1fr auto;
+  }
+
+  .wrapper .text .quick-actions .list-layout .group-items.quick-ctn .actions p {
+    display: none; /* the description is hidden on small screens */
+  }
+}

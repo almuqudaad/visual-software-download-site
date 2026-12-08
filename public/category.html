@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category | Soft-Hub</title>
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./folders.css" />
+    <link rel="stylesheet" href="./explorer.css" />
+    <script defer src="./common.js"></script>
+    <script defer src="./explorer.js"></script>
+    <script defer src="./category.js"></script>
+    <script defer src="./auth.js"></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <nav>
+        <a class="logo-link" href="index.html">
+          <h2 class="logo">Visual-Soft-Hub</h2>
+          <p>Software Download Store</p>
+        </a>
+
+        <h3>Visual <span>24</span> Technical</h3>
+
+        <div class="nav-right">
+          <button type="button" id="signInButton" class="btn">Sign in</button>
+
+          <div id="userArea" class="user-area" hidden>
+            <span id="welcomeText"></span>
+            <button type="button" id="signOutButton" class="btn btn-outline">
+              Sign out
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="menuButton"
+            class="menu-button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="sideMenu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="text">
+        <a href="index.html#categories" class="back-link"
+          >&larr; Back to all categories</a
+        >
+        <h2 id="categoryTitle">Loading...</h2>
+        <p id="categoryDescription"></p>
+        <p id="categoryCount" class="category-count"></p>
+
+        <div class="quick-actions">
+          <div id="explorerBar"></div>
+          <div class="quick-ctn"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-in hamburger menu -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+    <aside id="sideMenu" class="side-menu" aria-label="Main menu">
+      <button
+        type="button"
+        id="closeMenu"
+        class="close-btn"
+        aria-label="Close menu"
+      >
+        &times;
+      </button>
+      <h3>Menu</h3>
+      <a href="index.html">Home</a>
+      <a href="software.html">Software</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="about.html">About</a>
+      <a href="admin.html" class="menu-admin">Admin</a>
+    </aside>
+
+    <!-- Sign in / Create account window -->
+    <div id="authModal" class="modal">
+      <div class="modal-box">
+        <button
+          type="button"
+          id="closeModal"
+          class="close-btn"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        <h2 id="authTitle">Sign in</h2>
+
+        <form id="authForm">
+          <label id="nameField" hidden>
+            Full name
+            <input type="text" id="nameInput" autocomplete="name" />
+          </label>
+
+          <label>
+            Email
+            <input type="email" id="emailInput" autocomplete="email" required />
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              id="passwordInput"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+
+          <button type="submit" id="authSubmit" class="btn btn-wide">
+            Sign in
+          </button>
+          <p id="authMessage" class="auth-message"></p>
+        </form>
+
+        <p class="switch-line">
+          <span id="switchText">No account yet?</span>
+          <button type="button" id="switchButton" class="link-btn">
+            Create one
+          </button>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soft-Hub Admin</title>
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./explorer.css" />
+    <link rel="stylesheet" href="./admin.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="./assets/images/visual-soft-hub-icon.png"
+    />
+    <script defer src="./explorer.js"></script>
+    <script defer src="./admin.js"></script>
+  </head>
+  <body>
+    <!-- 1. LOGIN CARD: the only thing shown until the admin logs in -->
+    <div class="adminLogin-wrapper wrapper">
+      <form id="loginCard" class="box" hidden>
+        <h2>Visual-Soft-Hub <span>Admin</span></h2>
+        <p>Please log-in to continue.</p>
+
+        <label
+          >Admin name
+          <input type="text" id="adminName" autocomplete="username" required />
+        </label>
+
+        <label
+          >Password or PIN
+          <input
+            type="password"
+            id="adminPassword"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+
+        <button type="submit" class="btn btn-wide">Log in</button>
+        <p id="loginMessage" class="message"></p>
+        <a class="back" href="index.html">&larr; Back to the store</a>
+      </form>
+
+      <!-- 2. ADMIN PANEL: hidden until the login succeeds -->
+      <div id="wrapper">
+        <div id="adminPanel" hidden>
+          <nav>
+            <a class="logo-link" href="index.html">
+              <img src="./assets/images/visual-soft-hub-icon.png" alt="" />
+              <div>
+                <h2>Visual-Soft-Hub <span>Admin</span></h2>
+                <p class="back">&larr; Back to the store</p>
+              </div>
+            </a>
+
+            <div class="nav-links">
+              <a href="software.html">Software</a>
+              <a href="categories.html">Categories</a>
+              <a href="about.html">About</a>
+            </div>
+            <div class="nav-right">
+              <h3>Visual <span>24</span> Technical</h3>
+              <button type="button" id="logoutButton">Log out</button>
+            </div>
+          </nav>
+
+          <!-- Add a new category -->
+          <div class="adding-ctn">
+            <form id="categoryForm" class="box">
+              <h2>Add category</h2>
+
+              <label
+                >Category name
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="e.g. Developers"
+                  required
+                />
+              </label>
+
+              <label
+                >Description
+                <textarea name="description" rows="2"></textarea>
+              </label>
+
+              <label class="category-icon">
+                Category icon
+                <input type="file" name="icon" accept="image/*" />
+              </label>
+
+              <button type="submit">Add Category</button>
+              <p id="categoryMessage" class="message"></p>
+            </form>
+
+            <!-- Add new software -->
+            <form id="uploadForm" class="box">
+              <h2>Add software</h2>
+
+              <div class="grid">
+                <div class="grid-items">
+                  <label>Software name </label><br />
+                  <input type="text" name="name" required />
+                </div>
+
+                <div class="grid-items">
+                  <label>Category </label><br />
+                  <select
+                    name="category_id"
+                    id="categorySelect"
+                    required
+                  ></select>
+                </div>
+
+                <div class="grid-items">
+                  <label>Description </label><br />
+                  <textarea name="description" rows="3"></textarea>
+                </div>
+
+                <div class="grid-items">
+                  <label>Icon image </label><br />
+                  <input type="file" name="icon" accept="image/*" required />
+                </div>
+
+                <div class="grid-items">
+                  <label>Download file (installer) </label><br />
+                  <input type="file" name="download" required />
+                </div>
+              </div>
+
+              <button type="submit">Add Software</button>
+              <p id="message" class="message"></p>
+            </form>
+          </div>
+
+          <!-- Existing software, with delete buttons -->
+          <div class="box admin-software">
+            <h2>Current software</h2>
+            <div id="adminExplorerBar"></div>
+            <div id="softwareItems"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

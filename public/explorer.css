@@ -1,0 +1,198 @@
+/* =====================================================
+   Soft-Hub: Sort / View bar and the 6 views
+   (loaded after styles.css)
+   ===================================================== */
+
+/* ===== The bar ===== */
+.explorer-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 950px 0;
+}
+
+.explorer-menu {
+  position: relative;
+}
+
+.explorer-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.explorer-btn:hover,
+.explorer-btn[aria-expanded="true"] {
+  background: #fff;
+  border-color: var(--primary-color);
+}
+
+.explorer-btn span {
+  font-size: 11px;
+}
+
+.explorer-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.explorer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.explorer-item:hover {
+  background: var(--primary-color);
+}
+
+.explorer-item .dot {
+  width: 12px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.explorer-item[aria-checked="true"] .dot::before {
+  content: "\2022";
+}
+
+.explorer-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--primary-color);
+}
+
+/* ===== The views for the Quick Actions / software cards =====
+   The cards keep their original look (box shadow and hover lift).
+   Only the size changes, through three variables:
+   --card (card width), --icon (software icon size), --fs (folder size) */
+.wrapper .text .quick-actions .quick-ctn {
+  --card: 200px;
+  --icon: 60px;
+  --fs: 1;
+
+  &.view-xl {
+    --card: 280px;
+    --icon: 110px;
+    --fs: 1.7;
+  }
+  &.view-medium {
+    --card: 150px;
+    --icon: 44px;
+    --fs: 0.75;
+  }
+  &.view-small {
+    --card: 110px;
+    --icon: 32px;
+    --fs: 0.5;
+  }
+
+  /* --- Icon views --- */
+  &:is(.view-xl, .view-large, .view-medium, .view-small) .actions {
+    width: var(--card);
+  }
+  &:is(.view-xl, .view-large, .view-medium, .view-small) .actions > img {
+    height: var(--icon);
+  }
+
+  &.view-medium .actions,
+  &.view-small .actions {
+    min-height: 0;
+    margin: 10px;
+  }
+  &.view-medium .actions h3 {
+    font-size: 14px;
+  }
+  &.view-small .actions h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  &.view-medium .actions p:not(.card-count) {
+    display: none;
+  }
+  &.view-small .actions p:not(.download-btn) {
+    display: none;
+  }
+
+  /* --- List: small icon and name, in columns --- */
+  &.view-list {
+    --icon: 32px;
+    --fs: 0.3;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0 10px;
+  }
+
+  /* --- Details: one wide row per item, with the description --- */
+  &.view-details {
+    --icon: 36px;
+    --fs: 0.3;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  &:is(.view-list, .view-details) .actions {
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    gap: 12px 16px;
+    width: auto;
+    min-height: 0;
+    margin: 6px 10px;
+    padding: 8px 16px;
+    text-align: left;
+  }
+  &.view-list .actions {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+  &.view-details .actions {
+    grid-template-columns: 48px minmax(140px, 1fr) 2fr auto;
+  }
+
+  &:is(.view-list, .view-details) .actions > img {
+    height: var(--icon);
+    margin: 0;
+  }
+  &:is(.view-list, .view-details) .actions h3,
+  &:is(.view-list, .view-details) .actions p {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &:is(.view-list, .view-details) .folder {
+    margin: 0;
+  }
+  &.view-list .actions p:not(.card-count) {
+    display: none;
+  }
+  &:is(.view-list, .view-details) .actions:hover {
+    transform: translateY(-3px);
+  }
+}
